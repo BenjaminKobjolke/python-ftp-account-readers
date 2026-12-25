@@ -10,6 +10,9 @@ settings.
 uv add "python-ftp-account-readers @ git+https://github.com/BenjaminKobjolke/python-ftp-account-readers.git@v0.1.0"
 ```
 
+The package ships inline type hints and a `py.typed` marker, so mypy checks calls to it without extra
+configuration. This needs an installed revision that contains `src/ftp_account_readers/py.typed`.
+
 ## Usage
 
 ```python
