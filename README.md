@@ -1,7 +1,8 @@
 # python-ftp-account-readers
 
-Read saved FTP, FTPS, and SFTP sites from WinSCP, FileZilla, and Notepad++ NppFTP. This package
-contains readers only; it does not modify the source applications' settings.
+Read saved FTP, FTPS, and SFTP sites from WinSCP, FileZilla, Notepad++ NppFTP, and deploy tool
+config files. This package contains readers only; it does not modify the source applications'
+settings.
 
 ## Install
 
@@ -29,7 +30,31 @@ key relative to `HKEY_CURRENT_USER`. The default is
 `Software\Martin Prikryl\WinSCP 2\Sessions` on Windows.
 
 The public API also includes `FtpAccount`, `FtpProtocol`, and the availability checks
-`is_winscp_available()`, `is_filezilla_available()`, and `is_nppftp_available()`.
+`is_winscp_available()`, `is_filezilla_available()`, `is_nppftp_available()`, and
+`is_deploy_tool_available(tool_path)`.
+
+### Deploy tool configs
+
+`read_deploy_tool(tool_path, config_path)` reads the logins of one deploy tool config file. It runs
+the deploy tool's own `export_ftp.php` with its bundled PHP, so the logins are the ones a deploy
+would use. `is_deploy_tool_available(tool_path)` checks that the folder contains the export script;
+it returns `False` for `None`.
+
+```python
+from pathlib import Path
+
+from ftp_account_readers import is_deploy_tool_available, read_deploy_tool
+
+tool_path = Path("C:/tools/deploy-tool")
+if is_deploy_tool_available(tool_path):
+    for account in read_deploy_tool(tool_path, Path("C:/projects/config_example.php")):
+        print(account.describe())
+```
+
+**The config file is executed as PHP. Only read configs you trust.** Pass absolute paths, because
+the export runs inside the deploy tool folder. An invalid config raises `RuntimeError` with the
+deploy tool's output; an export that takes longer than 30 seconds raises
+`subprocess.TimeoutExpired`.
 
 ## Limits
 
@@ -38,4 +63,5 @@ The public API also includes `FtpAccount`, `FtpProtocol`, and the availability c
   password and a warning is logged.
 - NppFTP passwords encrypted with a user-set master password cannot be decrypted. The default
   built-in key is supported.
+- Private key files are not part of the deploy tool export; such entries carry only the login data.
 - This package does not write accounts back to any application.
