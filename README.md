@@ -68,3 +68,7 @@ deploy tool's output; an export that takes longer than 30 seconds raises
   built-in key is supported.
 - Private key files are not part of the deploy tool export; such entries carry only the login data.
 - This package does not write accounts back to any application.
+
+## Releasing
+
+See [docs/CREATE_NEW_RELEASE.md](docs/CREATE_NEW_RELEASE.md).
