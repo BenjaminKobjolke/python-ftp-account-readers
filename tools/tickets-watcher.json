@@ -27,8 +27,15 @@
     "analyze_code.bat",
     "analyze_code_config.bat",
     "analyze_code_config.example.bat",
+    "build_release.bat",
+    "config.bat",
+    "config_example.bat",
     "graphify_update.bat",
-    "run_tests.bat"
+    "release_create.bat",
+    "run_tests.bat",
+    "version_decrement.bat",
+    "version_get.bat",
+    "version_increment.bat"
   ],
   "analysis_command_states": {
     "tools\\run_tests.bat": {
