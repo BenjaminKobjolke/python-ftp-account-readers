@@ -52,3 +52,9 @@ The library has no user interface, so the notes are shown only on GitHub.
 - Copy `tools\config_example.bat` to `tools\config.bat` (gitignored) and set `RELEASE_TOOL_DIR`.
 - Run `gh auth login` once.
 - `codex` must be on `PATH` when release notes should be written automatically.
+
+For a Tickets Watcher command run, set up Git and GitHub CLI authentication on the watcher's
+computer first. The app shows the release confirmations. Git and GitHub authentication prompts
+are disabled during the run, so missing credentials can cause a Git or GitHub step to fail.
+The two config batch files only set a variable for the calling batch process. Run the release
+launcher from Tickets Watcher to use that configuration.

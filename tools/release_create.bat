@@ -8,6 +8,17 @@ if not exist "%~dp0config.bat" (
   exit /b 1
 )
 call "%~dp0config.bat"
+if "%TICKETS_WATCHER_COMMAND_RUN%"=="1" (
+  if not "%ERRORLEVEL%"=="0" (
+    echo ERROR: tools\config.bat failed.
+    exit /b %ERRORLEVEL%
+  )
+  REM Release confirmations use Watcher input. Credential tools cannot prompt there.
+  set "GIT_TERMINAL_PROMPT=0"
+  set "GIT_ASKPASS=false"
+  set "GCM_INTERACTIVE=false"
+  set "GH_PROMPT_DISABLED=1"
+)
 if not exist "%RELEASE_TOOL_DIR%\pyproject.toml" (
   echo ERROR: RELEASE_TOOL_DIR in tools\config.bat is not a release-tool checkout: "%RELEASE_TOOL_DIR%"
   exit /b 1
